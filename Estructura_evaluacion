@@ -1,0 +1,93 @@
+def calcular_objetivo_ml(peso_kg, nivel_actividad):
+    """Calcula el objetivo de agua basado en el peso y nivel de actividad."""
+    # Base: 35 ml por kg
+    objetivo_base = peso_kg * 35
+    
+    # Ajustes según actividad
+    if nivel_actividad == "bajo":
+        objetivo_final = objetivo_base * 0.90  # Reducir 10%
+    elif nivel_actividad == "alto":
+        objetivo_final = objetivo_base * 1.10  # Aumentar 10%
+    else:
+        objetivo_final = objetivo_base  # Actividad media (sin ajuste)
+        
+    return objetivo_final
+
+def estado_hidratacion(consumo_ml, objetivo_ml):
+    """Compara el consumo con el objetivo y devuelve el estado."""
+    if consumo_ml < objetivo_ml:
+        # Calcular cuánto falta en porcentaje respecto al objetivo
+        falta_porcentaje = ((objetivo_ml - consumo_ml) / objetivo_ml) * 100
+        return f"Te falta un {falta_porcentaje:.1f}% para llegar."
+    
+    elif consumo_ml == objetivo_ml:
+        return "Has alcanzado tu objetivo."
+    
+    else:
+        # Calcular el exceso en porcentaje respecto al objetivo
+        exceso_porcentaje = ((consumo_ml - objetivo_ml) / objetivo_ml) * 100
+        return f"Has excedido tu objetivo en {exceso_porcentaje:.1f}%."
+
+# --- Programa Principal ---
+
+personas = []
+continuar = "s"
+
+print("--- Control de Consumo de Agua ---")
+
+while continuar.lower() == "s":
+    try:
+        # Entrada de datos
+        peso = float(input("\nIngrese su peso en kg: "))
+        if peso <= 0:
+            print("El peso debe ser un número positivo.")
+            continue
+            
+        actividad = input("Nivel de actividad (bajo, medio, alto): ").strip().lower()
+        if actividad not in ["bajo", "medio", "alto"]:
+            print("Nivel de actividad no válido. Use: bajo, medio o alto.")
+            continue
+            
+        consumo = float(input("Cantidad de agua consumida hoy (en ml): "))
+        if consumo < 0:
+            print("El consumo no puede ser negativo.")
+            continue
+
+        # Cálculos
+        objetivo = calcular_objetivo_ml(peso, actividad)
+        resultado_estado = estado_hidratacion(consumo, objetivo)
+
+        # Mostrar resultados individuales
+        print(f"\nObjetivo diario recomendado: {objetivo:.1f} ml")
+        print(f"Estado: {resultado_estado}")
+
+        # Guardar en la lista de diccionarios
+        persona_dict = {
+            "peso": peso,
+            "actividad": actividad,
+            "consumo": consumo,
+            "objetivo": objetivo
+        }
+        personas.append(persona_dict)
+
+    except ValueError:
+        print("Error: Por favor, ingrese valores numéricos válidos para peso y consumo.")
+        continue
+
+    continuar = input("\n¿Desea cargar otra persona? (s/n): ")
+
+# --- Resumen Final ---
+print("\n" + "="*35)
+print("RESUMEN DE PERSONAS CARGADAS")
+print("="*35)
+
+if not personas:
+    print("No se cargaron datos.")
+else:
+    for i, p in enumerate(personas, 1):
+        print(f"Persona {i}:")
+        print(f"  - Peso: {p['peso']} kg")
+        print(f"  - Actividad: {p['actividad']}")
+        print(f"  - Consumo: {p['consumo']} ml")
+        print(f"  - Objetivo: {p['objetivo']:.1f} ml")
+        print("-" * 20)
