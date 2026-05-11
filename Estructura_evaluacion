@@ -12,6 +12,7 @@ def calcular_objetivo_ml(peso_kg, nivel_actividad):
         objetivo_final = objetivo_base  # Actividad media (sin ajuste)
         
     return objetivo_final
+# donde se guarda el return de la funcion
 
 def estado_hidratacion(consumo_ml, objetivo_ml):
     """Compara el consumo con el objetivo y devuelve el estado."""
@@ -39,11 +40,11 @@ while continuar.lower() == "s":
     try:
         # Entrada de datos
         peso = float(input("\nIngrese su peso en kg: "))
-        if peso <= 0:
+        if peso <= 0: #bien+
             print("El peso debe ser un número positivo.")
             continue
             
-        actividad = input("Nivel de actividad (bajo, medio, alto): ").strip().lower()
+        actividad = input("Nivel de actividad (bajo, medio, alto): ").strip().lower() #.lower()  .strip() 
         if actividad not in ["bajo", "medio", "alto"]:
             print("Nivel de actividad no válido. Use: bajo, medio o alto.")
             continue
@@ -58,8 +59,9 @@ while continuar.lower() == "s":
         resultado_estado = estado_hidratacion(consumo, objetivo)
 
         # Mostrar resultados individuales
-        print(f"\nObjetivo diario recomendado: {objetivo:.1f} ml")
+        print(f"\nObjetivo diario recomendado: {objetivo:.1f} ml") # :.1f   
         print(f"Estado: {resultado_estado}")
+  
 
         # Guardar en la lista de diccionarios
         persona_dict = {
@@ -68,7 +70,7 @@ while continuar.lower() == "s":
             "consumo": consumo,
             "objetivo": objetivo
         }
-        personas.append(persona_dict)
+        personas.append(persona_dict) #append
 
     except ValueError:
         print("Error: Por favor, ingrese valores numéricos válidos para peso y consumo.")
